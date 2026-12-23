@@ -21,7 +21,7 @@ CATEGORIES = ["Road", "Garbage", "Streetlight", "Water", "Drainage", "Other"]
 app = Flask(__name__)
 init_db()
 engine = CivicEngine()
-@app.route('/'),
+@app.route('/')
 def home():,
     return "Hello, World!"
 
