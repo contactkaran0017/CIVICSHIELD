@@ -1,0 +1,9 @@
+[project]
+name = "civicshield"
+version = "1.0.0"
+description = "Offline-first civic complaint management desktop MVP"
+requires-python = ">=3.15,<3.16"
+dependencies = []
+
+[tool.civicshield]
+application-entrypoint = "main.py"
