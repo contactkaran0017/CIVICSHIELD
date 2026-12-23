@@ -22,7 +22,7 @@ app = Flask(__name__)
 init_db()
 engine = CivicEngine()
 @app.route('/')
-def home():,
+def home():
     return "Hello, World!"
 
 @app.get("/api/health")
