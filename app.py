@@ -23,7 +23,7 @@ init_db()
 engine = CivicEngine()
 @app.route('/')
 def home():
-    return jsonify{"status": "running","service": "CVICSHIELD"})
+    return jsonify({"status": "running", "service": "CVICSHIELD"})
 @app.get("/api/health")
 def health():
     return jsonify({
