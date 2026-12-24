@@ -4,9 +4,61 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CIVICSHIELD - Smart Civic Complaint Management</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; }
+        form { display: flex; flex-direction: column; gap: 1rem; }
+        div { display: flex; flex-direction: column; }
+        input, select, textarea { padding: 0.5rem; margin-top: 0.25rem; }
+        button { padding: 0.75rem; background: #007bff; color: white; border: none; cursor: pointer; }
+    </style>
 </head>
 <body>
     <h1>Welcome to CIVICSHIELD</h1>
     <p>Smart Civic Complaint Management System is active.</p>
+    <h2>Submit Complaint</h2>
+    <form id="complaintForm">
+        <div>
+            <label>Title</label>
+            <input type="text" id="title" required>
+        </div>
+        <div>
+            <label>Description</label>
+            <textarea id="description" required></textarea>
+        </div>
+        <div>
+            <label>Area</label>
+            <input type="text" id="area" required>
+        </div>
+        <div>
+            <label>Category</label>
+            <select id="category">
+                <option value="Road">Road</option>
+                <option value="Garbage">Garbage</option>
+                <option value="Streetlight">Streetlight</option>
+                <option value="Water">Water</option>
+                <option value="Drainage">Drainage</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+        <button type="submit">Submit Complaint</button>
+    </form>
+    <div id="response" style="margin-top: 1rem; font-weight: bold;"></div>
+    <script>
+        document.getElementById('complaintForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const res = await fetch('/api/complaints', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    title: document.getElementById('title').value,
+                    description: document.getElementById('description').value,
+                    area: document.getElementById('area').value,
+                    category: document.getElementById('category').value
+                })
+            });
+            const data = await res.json();
+            document.getElementById('response').innerText = res.ok ? 'Complaint submitted! Ref: ' + data.reference : 'Error submitting complaint';
+        });
+    </script>
 </body>
 </html>
