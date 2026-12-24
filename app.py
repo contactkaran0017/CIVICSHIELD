@@ -1,7 +1,7 @@
 import  os
 import tempfile
 from pathlib import Path
-from flask import render_template
+from flask import Flask, jsonify, request, send_file, render_template
 from database.db import (
     init_db,
     create_complaint,
